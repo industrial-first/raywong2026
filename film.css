@@ -127,6 +127,12 @@ aside{position:absolute;right:6vw;bottom:20%;width:34vw;display:grid;justify-ite
 #scene svg{mix-blend-mode:screen}
 @media(max-aspect-ratio:1/1){.intro #fx svg{height:61dvh;width:160%;left:-30%}}
 #scene{background-origin:border-box}
+.yacht-tile{display:none}
+@media(max-aspect-ratio:1/1){
+ #scene[data-scene="yachts"]{width:133vh;height:59.11vh;top:36%;background-size:200% 300%;background-position:100% 100%}
+ #scene[data-scene="yachts"] .yacht-tile{display:block;position:absolute;right:0;bottom:0;width:200%;height:300%;max-width:none;image-rendering:auto}
+ #art:has(#scene[data-scene="yachts"]){mask-image:none;-webkit-mask-image:none}
+}
 @media(prefers-reduced-motion:reduce){#scene svg,#fx svg{display:none}}
 #page{float:right;color:#1d426a;font:bold .8em/1.5 monospace;margin-left:.4em;border-bottom:1px solid currentColor}
 #page:hover{color:#ac431b}
