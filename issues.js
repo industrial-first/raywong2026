@@ -81,8 +81,8 @@ function show(){
  let next=topics[(i+1)%topics.length]
  let link=text('a','下一篇　'+next[2],panel);link.href='#'+next[0];link.className='next'
  $('select').value=id
- document.title=theme+' | 黃永威 2026 政策倡議'
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))
+ document.title=location.hash?theme+' | 黃永威 2026 政策倡議':'黃永威 2026 政策導讀｜30 項議會倡議'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='topics/'+id+'.html'))
  scrollTo(0,0)
 }
 let group
@@ -92,7 +92,13 @@ topics.forEach(([id,,theme],i)=>{
  group.label=label;$('select').append(group)
  }
  group.append(new Option(theme,id))
- text('a',theme,$('nav')).href='#'+id
+ const link=text('a',theme,$('nav'))
+ link.href='topics/'+id+'.html'
+ link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  location.hash=id
+ }
 })
 $('select').onchange=e=>location.hash=e.target.value
 window.onhashchange=show
